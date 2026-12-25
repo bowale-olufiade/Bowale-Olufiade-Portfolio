@@ -2,148 +2,100 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bowale Olufiade — Portfolio</title>
-<meta name="description" content="Bowale Olufiade — aspiring Business/Data Analyst and Management Information Systems student at the University of Houston. Experience, projects, research, and awards.">
-
-<!-- Fonts -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bowale Olufiade | Portfolio</title>
+<meta name="description" content="Bowale Olufiade is a Management Information Systems student at the University of Houston who builds simple tools that save people time. See his projects, work, research and awards.">
+<link rel="preload" href="assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/styles.css">
+<script src="js/sky.js"></script>
 </head>
 <body>
+<a class="skip" href="#projects">Skip to projects</a>
 
-<div class="frame">
+<header id="top">
+  <a class="name" href="#story" data-text="name">Bowale Olufiade</a>
+  <button id="menu" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+  <nav id="nav-links" aria-label="Main">
+    <a href="#story">Story</a>
+    <a href="#projects">Projects</a>
+    <a href="#work">Experience</a>
+    <a href="#research">Research</a>
+    <a class="button" data-href="resume" target="_blank" rel="noopener">Résumé</a>
+  </nav>
+</header>
 
-  <!-- LEFT RAIL / TOP BAR -->
-  <header class="rail">
-    <div class="rail-top">
-      <a href="#home" class="wordmark" data-nav="home">
-        <span class="wordmark-name">Bowale<br> Olufiade</span>
-        <span class="wordmark-role">MIS · Data · Research</span>
-      </a>
+<main>
+  <section id="story" aria-label="My story">
+    <div id="stage">
+      <canvas id="world" aria-hidden="true"></canvas>
+      <canvas id="tree" aria-hidden="true"></canvas>
+      <canvas id="air" aria-hidden="true"></canvas>
+      <img id="portrait" alt="">
+      <div id="lines"></div>
+      <div id="sky-switch">
+        <b id="clock"></b>
+        <button type="button" role="switch" aria-checked="true"><span>Match Houston time</span><i></i></button>
+      </div>
+      <p id="come-closer" data-text="scroll_hint"></p>
     </div>
+  </section>
 
-    <div class="tabs-wrap">
-      <nav class="tabs" id="tabs" aria-label="Portfolio sections">
-        <button class="tab is-active" data-target="home">Home</button>
-        <button class="tab" data-target="experience">Experience</button>
-        <button class="tab" data-target="projects">Projects</button>
-        <button class="tab" data-target="research">Research</button>
-        <button class="tab" data-target="awards">Awards</button>
-        <button class="tab tab-resume" data-target="resume">Résumé</button>
-      </nav>
-      <span class="tabs-hint" aria-hidden="true">›</span>
+  <section id="wall" aria-labelledby="wall-title">
+    <div class="wall-grid">
+      <div class="wall-intro"><h2 id="wall-title" data-text="photos_title"></h2><p data-text="photos_text"></p><p id="wall-hint" data-text="photos_hint"></p></div>
+      <div id="frames"></div>
     </div>
+  </section>
 
-    <div class="rail-bottom">
-      <div class="rail-status">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span id="status-text">Let's Connect</span>
-      </div>
-      <div class="rail-links" id="rail-links"><!-- injected: email / linkedin / github --></div>
+  <section id="projects" class="page">
+    <h2 data-text="projects_title"></h2>
+    <p class="lede" data-text="projects_text"></p>
+    <div id="main-project"></div>
+    <div id="new-projects"></div>
+    <div id="more-projects"></div>
+  </section>
+
+  <section id="work" class="page">
+    <h2 data-text="work_title"></h2>
+    <ul id="work-list"></ul>
+  </section>
+
+  <section class="page pair">
+    <div><h2 data-text="skills_title"></h2><dl id="skill-list"></dl></div>
+    <div><h2 data-text="schools_title"></h2><div id="school-list"></div></div>
+  </section>
+
+  <section id="research" class="page pair">
+    <div><h2 data-text="research_title"></h2><p class="lede" data-text="research_text"></p><div id="paper"></div></div>
+    <div><h2 data-text="honors_title"></h2><ul id="award-list"></ul></div>
+  </section>
+</main>
+
+<footer id="contact">
+  <canvas id="end-scene" aria-hidden="true"></canvas>
+  <canvas id="end-tree" aria-hidden="true"></canvas>
+  <div class="end-text">
+    <h2 data-text="end_title"></h2>
+    <p data-text="email"></p>
+    <div class="actions">
+      <a class="button" data-href="email">Email me</a>
+      <a class="text-link" data-href="linkedin" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="text-link" data-href="github" target="_blank" rel="noopener">GitHub</a>
+      <a class="text-link" data-href="resume" target="_blank" rel="noopener">Résumé</a>
     </div>
-  </header>
+  </div>
+  <small>&copy; 2026 Designed by Bowale Olufiade</small>
+</footer>
 
-  <!-- MAIN CONTENT -->
-  <main class="main" id="main">
+<dialog id="viewer"><button type="button">Close</button><img alt=""><div><h3></h3><p></p></div></dialog>
 
-    <!-- HOME -->
-    <section class="view is-active" id="home" data-view="home">
-      <p class="eyebrow">Home</p>
+<dialog id="reader" aria-label="Project story"><button id="reader-close" type="button">Close</button><div id="reader-body"></div></dialog>
 
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <!-- ===== EDIT YOUR HEADLINE HERE ===== -->
-          <h1 class="hero-title">Building systems that make work <em>much more</em> efficient</h1>
-          <!-- =================================== -->
-          <p class="hero-sub" id="hero-tagline">Aspiring Business/Data Analyst</p>
-          <div class="bio" id="bio-content"><!-- injected --></div>
-          <div class="hero-actions">
-            <a href="assets/resume.pdf" download class="btn btn-primary">Download résumé</a>
-            <a href="#" class="btn btn-ghost" id="email-cta">Get in touch</a>
-          </div>
-        </div>
-        <figure class="hero-photo" id="hero-photo"><!-- injected --></figure>
-      </div>
-
-      <div class="record-strip" aria-label="Education">
-        <p class="strip-label">Education</p>
-        <div id="education-list" class="strip-list"><!-- injected --></div>
-      </div>
-
-      <div class="record-strip" aria-label="Skills">
-        <p class="strip-label">Skills</p>
-        <div id="skills-list" class="skills-groups"><!-- injected --></div>
-      </div>
-    </section>
-
-    <!-- EXPERIENCE -->
-    <section class="view" id="experience" data-view="experience">
-      <p class="eyebrow">Experience</p>
-      <h2 class="view-title">Experience</h2>
-      <p class="view-lede">Leadership and Work experiences.</p>
-      <div class="record-list" id="experience-list"><!-- injected --></div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section class="view" id="projects" data-view="projects">
-      <p class="eyebrow">Projects</p>
-      <h2 class="view-title">Projects</h2>
-      <p class="view-lede">Capstone work and System tools that I built. Some are still in use.</p>
-      <div id="projects-groups"><!-- injected --></div>
-    </section>
-
-    <!-- RESEARCH -->
-    <section class="view" id="research" data-view="research">
-      <p class="eyebrow">Research</p>
-      <h2 class="view-title">Research</h2>
-      <p class="view-lede">Where I started to evolve my critical thinking skills.</p>
-      <div class="record-list" id="research-list"><!-- injected --></div>
-      <p class="research-footnote" id="research-footnote"><!-- injected --></p>
-    </section>
-
-    <!-- AWARDS -->
-    <section class="view" id="awards" data-view="awards">
-      <p class="eyebrow">Awards</p>
-      <h2 class="view-title">Honors &amp; Awards</h2>
-      <div id="awards-groups"><!-- injected --></div>
-    </section>
-
-    <!-- RESUME -->
-    <section class="view" id="resume" data-view="resume">
-      <p class="eyebrow">Résumé</p>
-      <h2 class="view-title">Résumé</h2>
-      <p class="view-lede" id="resume-updated">Current version.</p>
-
-      <div class="resume-panel">
-        <div class="resume-preview">
-          <embed src="assets/resume.pdf" type="application/pdf" class="resume-embed" />
-          <p class="resume-fallback">Your browser can't preview PDFs online — use the button to download instead.</p>
-        </div>
-        <div class="resume-actions">
-          <a href="assets/resume.pdf" download class="btn btn-primary">Download PDF</a>
-          <a href="assets/resume.pdf" target="_blank" rel="noopener" class="btn btn-ghost">Open in new tab</a>
-        </div>
-      </div>
-    </section>
-    <footer class="site-footer" style="margin-top:48px; padding:24px 0; border-top:1px solid rgba(127,127,127,0.2); text-align:center; font-family:'JetBrains Mono', monospace; font-size:0.8rem; opacity:0.7;">
-      &copy; 2026. Designed by Bowale Olufiade
-    </footer>
-  </main>
-</div>
-
-<!-- Lightbox for project / capstone images -->
-<div class="lightbox" id="lightbox" hidden>
-  <button class="lightbox-close" id="lightbox-close" aria-label="Close image">&times;</button>
-  <img class="lightbox-img" id="lightbox-img" alt="">
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/config.js"></script>
-<script src="js/data.js"></script>
+<script src="js/backup.js"></script>
+<script src="js/db.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/tree.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
