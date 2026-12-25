@@ -1,6 +1,8 @@
 # My portfolio house
 
-Live here: https://bowale-olufiade.github.io/Bowale-Olufiade-Portfolio/
+**This moved to https://bolufiade.github.io** (code: https://github.com/bolufiade/bolufiade.github.io)
+
+This repo just sends people to the new link now. Make changes in the new one, not here.
 
 You scroll up to a house, come inside, and get to know me. The season and time of day match Houston, and you can touch the tree.
 
