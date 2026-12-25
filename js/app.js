@@ -113,8 +113,10 @@ let W, H, D, narrow, unit, cams, art = {}, look = Sky.look(), bits = [], pos = 0
 // where the top window sits on screen, and how close we are, at each stop
 function buildCams() {
   const F = { x: 1015, y: 521 };
+  // on phones and tablets, keep the whole house below the hello
+  const hello = blocks[0].offsetTop + blocks[0].offsetHeight, room0 = H - safeBottom() - 62 - hello - 34;
   const wide = narrow
-    ? { s: W / 732, at: s => [W / 2 + (F.x - 1165) * s, H - safeBottom() - 62 + (F.y - 900) * s] }
+    ? { s: Math.min(W / 732, Math.max(room0, 90) / 484), at: s => [W / 2 + (F.x - 1165) * s, H - safeBottom() - 62 + (F.y - 900) * s] }
     : { s: Math.min(Math.max(W / 1600, H / 900), H / 760), at: s => [W / 2 + (F.x - 800) * s, H + (F.y - 900) * s] };
   const [x0, y0] = wide.at(wide.s), S = wide.s;
   const b = blocks[blocks.length - 1], textEnd = b.offsetTop + b.offsetHeight;
@@ -158,7 +160,7 @@ function paintArt() {
 
 function resize() {
   const r = stage.getBoundingClientRect();
-  W = r.width; H = r.height; D = Math.min(devicePixelRatio || 1, sharpness); narrow = W < 820 || W / H < 1;
+  W = r.width; H = r.height; D = Math.min(devicePixelRatio || 1, sharpness); narrow = (W < 820 || W / H < 1) && !(innerHeight < 520 && W / H > 1.3); // a phone on its side gets the wide layout
   stage.classList.toggle("narrow", narrow);
   for (const c of [world, air, tree1.canvas]) { c.width = W * D; c.height = H * D; }
   buildCams(); paintArt(); makeBits(); drawEnd(); dirty = true; tick(performance.now(), true);
@@ -167,7 +169,7 @@ function resize() {
 function drawEnd() {
   const r = endCanvas.getBoundingClientRect(), w = r.width, h = r.height; if (!w) return;
   for (const c of [endCanvas, tree2.canvas]) { c.width = w * D; c.height = h * D; }
-  const n = w < 820, s = n ? w / 732 : Math.min(Math.max(w / 1600, h / 900), h / 760);
+  const n = w < 820, s = n ? Math.min(w / 732, h * .5 / 484) : Math.min(Math.max(w / 1600, h / 900), h / 760);
   const c = { s: s * D, ox: (w / 2 - (n ? 1165 : 800) * s) * D, oy: (h - 900 * s) * D, unit: s * D, narrow: n, disc: 1, drop: n ? 0 : Math.max(0, (150 - (h - 750 * s)) / s) };
   tree2.cam = c;
   const ec = endCanvas.getContext("2d");
