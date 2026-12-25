@@ -163,7 +163,6 @@ select * from (values
   ('github', 'https://github.com/bowale-olufiade', 'GitHub link'),
   ('resume', 'assets/resume.pdf', 'Résumé file'),
   ('portrait', 'assets/photo.jpg', 'The photo in the top window'),
-  ('scroll_hint', 'Scroll to come closer. Go ahead, touch the tree.', 'Small hint on the first screen'),
   ('photos_title', 'Come on in.', 'Photo wall heading'),
   ('photos_text', 'Take a look around.', 'Photo wall small line'),
   ('photos_hint', 'Tap a photo for the story behind it.', 'Photo wall hint'),

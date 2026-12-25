@@ -8,7 +8,8 @@ const SKY={
  day:{winter:['#9CBCE5','#C3D7EF','#E3ECF7'],spring:['#A4C5EE','#D3E2F6','#F6F1F2'],summer:['#8FB8EC','#C2DAF6','#F1F5FA'],fall:['#AFC8E8','#DDE5EF','#F7EBD6']},
  evening:{winter:['#0E1A2C','#2C4F85','#D9B98C'],spring:['#111E36','#3F5F9A','#EBC0A6'],summer:['#0E1D36','#2C5490','#EDC27C'],fall:['#101A2E','#3A5080','#E0A050']},
  night:{winter:['#060B13','#0C1728','#1D3455'],spring:['#060B13','#0D192C','#203558'],summer:['#060B13','#0C1A2E','#1E3B60'],fall:['#070B13','#0F1929','#2A3450']}};
-const AMB={day:['#A9C2E4',.0],evening:['#152742',.46],night:['#0A1424',.7]};
+const DIM='#3B5682'; // keeps daytime soft instead of bright
+const AMB={day:[DIM,.14],evening:['#152742',.46],night:['#0A1424',.7]};
 const LEAF={spring:['#D9A9B8','#EBC5CF','#F7E3E6'],summer:['#2F6B5A','#44836B','#6CA284'],fall:['#A5692F','#CD8F45','#E8BE72'],winter:[]};
 const GROUND={spring:'#7FA383',summer:'#4F8468',fall:'#A08A56',winter:'#DDE6F2'};
 /* The tree is a trunk plus separate branches, so each branch can swing on its own. */
@@ -25,12 +26,12 @@ function tree(){if(treeCache)return treeCache;const r=rng(11),trunk=[],limbs=[];
  return treeCache={trunk,limbs}}
 const lerpN=(a,b,t)=>a+(b-a)*t;
 const topOfBank=i=>768-22*Math.sin((i+150)/480)-((i>1000)?16*Math.sin(Math.min(1,(i-1000)/400)*1.57):0);
-const tools=(time,season)=>{const[ac,aa]=AMB[time];return{A:(k,e=0)=>mix(k,ac,Math.max(0,Math.min(1,aa+e))),sk:SKY[time][season],night:time=='night',day:time=='day',eve:time=='evening',gr:season=='winter'&&time!='day'?'#A9C1E6':GROUND[season]}};
+const tools=(time,season)=>{const[ac,aa]=AMB[time];return{A:(k,e=0)=>mix(k,ac,Math.max(0,Math.min(1,aa+e))),sk:time=='day'?SKY.day[season].map(k=>mix(k,DIM,.17)):SKY[time][season],night:time=='night',day:time=='day',eve:time=='evening',gr:season=='winter'&&time!='day'?'#A9C1E6':GROUND[season]}};
 const glower=c=>(x,y,r,k,a)=>{if(r<=0)return;const q=c.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,rgba(k,a));q.addColorStop(1,rgba(k,0));c.fillStyle=q;c.fillRect(x-r,y-r,2*r,2*r)};
 
 /* The slow parts (tree, grass, stars) are painted once and reused while you scroll. */
 function sprite(x0,y0,x1,y1,k,paint){const cv=document.createElement('canvas');cv.width=(x1-x0)*k;cv.height=(y1-y0)*k;paint(cv.getContext('2d'),x=>(x-x0)*k,y=>(y-y0)*k,k);return{cv,x0,y0,w:x1-x0,h:y1-y0}}
-function paintTree(season,time,k){const{A,day,eve}=tools(time,season),{trunk,limbs}=tree(),bark=day?'#5A4A42':eve?'#2A2530':'#0D1626',frost=day?'#FFFFFF':eve?'#B9C6DE':'#8399BD',lf=LEAF[season];
+function paintTree(season,time,k){const{A,day,eve}=tools(time,season),{trunk,limbs}=tree(),bark=day?'#5A4A42':eve?'#2A2530':'#0D1626',frost=day?'#DCE5F1':eve?'#B9C6DE':'#8399BD',lf=LEAF[season];
  const wood=(c,X,Y,s,br)=>{c.lineCap='round';for(const[a,b,m,n,e,f,w]of br){c.strokeStyle=bark;c.lineWidth=Math.max(w,1.1)*s;c.beginPath();c.moveTo(X(a),Y(b));c.quadraticCurveTo(X(m),Y(n),X(e),Y(f));c.stroke();
   if(season=='winter'&&Math.abs(e-a)>Math.abs(f-b)*.55){c.strokeStyle=rgba(frost,.85);c.lineWidth=Math.max(w*.38,1.1)*s;c.beginPath();c.moveTo(X(a),Y(b-w*.4));c.quadraticCurveTo(X(m),Y(n-w*.4),X(e),Y(f-w*.4));c.stroke()}}};
  return{trunk:sprite(1290,480,1720,850,k,(c,X,Y,s)=>{c.fillStyle=rgba('#060B13',.2);c.beginPath();c.ellipse(X(1506),Y(815),170*s,11*s,0,0,7);c.fill();wood(c,X,Y,s,trunk)}),
@@ -55,10 +56,10 @@ function drawScene(c,W,H,o){const{season,time,cam,siding=0,art={}}=o,{s,ox,oy}=c
  // sun or moon
  if(night){const x=X(1240),y=Y(150+(cam.drop||0)),r=34*s**.5*(cam.disc||1);glow(x,y,r*6,'#E8C98A',.14);c.save();c.beginPath();c.rect(x-2*r,y-2*r,4*r,4*r);c.arc(x-r*.48,y-r*.2,r*.95,0,Math.PI*2);c.clip('evenodd');c.fillStyle='#F1DDB0';c.beginPath();c.arc(x,y,r,0,7);c.fill();c.restore()}
  if(eve){const x=X(690),y=Y(622+sunk),r=58*s;glow(x,y,r*9,'#F2CE8C',.6);c.fillStyle='#F8E2B4';c.beginPath();c.arc(x,y,r,0,7);c.fill()}
- if(day){const x=X(1235),y=Y(165+(cam.drop||0)),r=44*s**.5*(cam.disc||1);glow(x,y,r*6,'#FFF6DF',.85);c.fillStyle='#FBE9BE';c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+ if(day){const x=X(1235),y=Y(165+(cam.drop||0)),r=44*s**.5*(cam.disc||1);glow(x,y,r*6,'#FFF0CC',.5);c.fillStyle='#FBE9BE';c.beginPath();c.arc(x,y,r,0,7);c.fill()}
  // clouds: long flat bands, Gulf Coast style
  const cl=(x,y,w,a)=>{const k=day?'#FFFFFF':eve?'#E9C6A4':'#6FA0DE';for(let i=0;i<5;i++){const ww=w*(1-.17*i),hh=11*s;c.fillStyle=rgba(k,a);c.beginPath();c.roundRect(X(x+(i*37%60)-ww/2+i*12),Y(y-i*10),ww*s,hh*1.25,hh);c.fill()}};
- const ca=(day?.5:eve?.16:.035)*(cam.narrow?Math.max(0,1-(s/cam.unit-1)*3):1);cl(1010,265,330,ca);cl(1500,330,300,ca*.8);
+ const ca=(day?.34:eve?.16:.035)*(cam.narrow?Math.max(0,1-(s/cam.unit-1)*3):1);cl(1010,265,330,ca);cl(1500,330,300,ca*.8);
  // evenings: a little dusk behind the words so they stay readable
  if(eve&&!cam.narrow){const q=c.createLinearGradient(0,0,W*.6,0);q.addColorStop(0,'rgba(14,26,44,.74)');q.addColorStop(.55,'rgba(14,26,44,.6)');q.addColorStop(1,'rgba(14,26,44,0)');c.fillStyle=q;c.fillRect(0,0,W,Y(660));glow(X(690),Y(622+sunk),230*s,'#F2CE8C',.42);c.fillStyle='#F8E2B4';c.beginPath();c.arc(X(690),Y(622+sunk),58*s,0,7);c.fill()}
  // far tree line
@@ -76,7 +77,7 @@ c.fillStyle=mix(A(gr,.05),haze,.45);c.beginPath();c.moveTo(0,Y(656));for(let i=0
  }
  // the house: brick and limestone with steep roofs, like the homes around Cypress, TX.
  // his window is the arched one at the very top
- {const pick=(d,e,n)=>day?d:eve?e:n,brick=pick('#C39A7D','#6A6480','#36425F'),brick2=pick('#AD8166','#575370','#2C3752'),stone=pick('#ECE1CC','#5F6A8C','#4C5D80'),stone2=pick('#DCCDB1','#535E80','#435374'),joint=pick('#C9B998','#46506F','#374667'),
+ {const pick=(d,e,n)=>day?mix(d,DIM,.15):eve?e:n,brick=pick('#C39A7D','#6A6480','#36425F'),brick2=pick('#AD8166','#575370','#2C3752'),stone=pick('#ECE1CC','#5F6A8C','#4C5D80'),stone2=pick('#DCCDB1','#535E80','#435374'),joint=pick('#C9B998','#46506F','#374667'),
  trim=pick('#FFFFFF','#A7B2CB','#7F93B7'),roof=pick('#3A4861','#1F2A44','#121E33'),roof2=pick('#4A5A76','#2A3654','#1B2942'),wood=pick('#7A5233','#5E4537','#5A4331'),wood2=pick('#8F6442','#6E5241','#6B5039'),brass=pick('#CDA35C','#C39A58','#A98548'),snow=pick('#FFFFFF','#B9C6DE','#93A9CD'),win=season=='winter',L=day?0:1;
  const P=(k,...p)=>{c.fillStyle=k;c.beginPath();p.forEach((q,i)=>c[i?'lineTo':'moveTo'](X(q[0]),Y(q[1])));c.closePath();c.fill()},B=(k,x,y,w,h)=>{c.fillStyle=k;c.fillRect(X(x),Y(y),w*s,h*s)};
  const pane=(y,h,lit)=>{if(!lit)return pick('#7F9FCB','#2A3856','#0E1A2C');const q=c.createLinearGradient(0,Y(y),0,Y(y+h));q.addColorStop(0,lit>1?'#FFF0C8':'#E9C681');q.addColorStop(1,lit>1?'#F8D48A':'#C7984F');return q};
